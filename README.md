@@ -1,5 +1,7 @@
 # Weather MCP Sample Project
 
+![Architecture diagram: a LangGraph and Gemini client calling a FastMCP weather server over stdio](docs/architecture.png)
+
 Python MCP practice project using `pip`/`venv`, `stdio` transport, OpenWeatherMap on the server, and LangGraph + Google Gemini on the client.
 
 ## Structure
