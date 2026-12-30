@@ -54,7 +54,7 @@ def get_weather(location: str) -> dict:
     }:
         return {"error": "OpenWeatherMap API key is not configured on the server."}
 
-    base_url = "http://api.openweathermap.org/data/2.5/weather"
+    base_url = "https://api.openweathermap.org/data/2.5/weather"
     params = {
         "q": location,
         "appid": OPENWEATHERMAP_API_KEY,
