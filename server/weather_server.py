@@ -14,6 +14,20 @@ OPENWEATHERMAP_API_KEY = os.getenv("OPENWEATHERMAP_API_KEY")
 # Initialize the FastMCP server
 mcp = FastMCP("WeatherAssistant")
 
+@mcp.resource("file://delivery_log", mime_type="application/json")
+def delivery_log_resource() -> list[str]:
+    """
+    Reads a delivery log file and returns its contents as a list of lines.
+    Each line contains an order number and a delivery location.
+    """
+    log_file = PROJECT_ROOT / "server" / "delivery_log.txt"
+    if not log_file.exists():
+        # Raise so the client sees a failure instead of loading the error as content
+        raise FileNotFoundError("The delivery_log.txt file was not found on the server.")
+
+    # Read the file, remove leading/trailing whitespace, and split into lines
+    return log_file.read_text(encoding="utf-8").strip().splitlines()
+
 @mcp.prompt()
 def compare_weather_prompt(location_a: str, location_b: str) -> str:
     """
